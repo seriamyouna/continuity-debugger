@@ -335,7 +335,7 @@ async function runAudit() {
             const ok = tc.action === 'remove'
               ? await window.outfitTrackerAPI.removeItem(tc.character, tc.item)
               : await window.outfitTrackerAPI.updateItem(tc.character, tc.item, {
-                  description: tc.new_description,
+                  notes: tc.new_description,
                 });
         
             if (ok) {
