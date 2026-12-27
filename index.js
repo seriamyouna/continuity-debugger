@@ -130,16 +130,30 @@ function buildAuditPrompt(question, messages, startIdx, cardsText, includeCards,
     .map((m, i) => `[MSG ${startIdx + i}] ${m.name}: ${m.mes}`)
     .join('\n\n');
 
+  const trackerState = window.outfitTrackerAPI?.getState?.();
+  const trackerBlock = trackerState
+    ? `TRACKED OUTFIT / GEAR STATE (dynamically managed—do NOT flag these items as missing from the character card):\n${JSON.stringify(trackerState, null, 2)}\n\n`
+    : '';
+
   return `Analyze the roleplay transcript below to answer this continuity issue:
 "${question}"
 
-${includeCards && cardsText ? `ACTIVE CHARACTER CARD(S):\n${cardsText}\n\n` : ''}RECENT TRANSCRIPT:
+${includeCards && cardsText ? `ACTIVE CHARACTER CARD(S):\n${cardsText}\n\n` : ''}${trackerBlock}RECENT TRANSCRIPT:
 ${transcript}
 
 Return ONLY a valid JSON object with this exact schema (no markdown fences, no extra prose):
 {
   "root_cause_summary": "Brief explanation of where the confusion started and why.",
   "card_conflicts": ["List any contradictions found inside the character card(s), or empty array"],
+  "tracker_changes": [
+    {
+      "character": "Character Name",
+      "action": "update",
+      "item": "Item Name",
+      "new_description": "Updated description or status (empty if removing)",
+      "reason": "short note"
+    }
+  ],
   "changes": [
     {
       "message_id": 12,
@@ -298,6 +312,49 @@ async function runAudit() {
       cardEl.classList.add('cd-hidden');
     }
 
+    const trackerEl = document.getElementById('cd-tracker-findings');
+    trackerEl.innerHTML = '';
+    if (result.tracker_changes?.length && window.outfitTrackerAPI) {
+      const header = document.createElement('div');
+      header.innerHTML = '<strong>Suggested Tracker Updates:</strong>';
+      trackerEl.appendChild(header);
+    
+      result.tracker_changes.forEach(tc => {
+        const row = document.createElement('div');
+        row.style.marginTop = '6px';
+        row.innerHTML = `
+          <div>• <strong>${escapeHtml(tc.character)}</strong> — ${escapeHtml(tc.action)} <em>${escapeHtml(tc.item)}</em>${tc.new_description ? `: "${escapeHtml(tc.new_description)}"` : ''} (${escapeHtml(tc.reason || '')})</div>
+          <div class="cd-diff-controls" style="margin-left:0; margin-top:4px;">
+            <button class="cd-diff-btn accept">Apply to Tracker</button>
+            <button class="cd-diff-btn ignore">Ignore</button>
+          </div>
+        `;
+    
+        row.querySelector('.accept').addEventListener('click', async () => {
+          if (tc.action === 'remove') {
+            await window.outfitTrackerAPI.removeItem(tc.character, tc.item);
+          } else {
+            await window.outfitTrackerAPI.updateItem(tc.character, tc.item, {
+              description: tc.new_description,
+            });
+          }
+          row.remove();
+          if (!trackerEl.querySelector('.cd-diff-controls')) trackerEl.classList.add('cd-hidden');
+        });
+    
+        row.querySelector('.ignore').addEventListener('click', () => {
+          row.remove();
+          if (!trackerEl.querySelector('.cd-diff-controls')) trackerEl.classList.add('cd-hidden');
+        });
+    
+        trackerEl.appendChild(row);
+      });
+    
+      trackerEl.classList.remove('cd-hidden');
+    } else {
+      trackerEl.classList.add('cd-hidden');
+    }
+    
     (result.changes || []).forEach((item, idx) => applyDiffToDOM(item, idx, highlightOnly));
     setStatus(
       highlightOnly
@@ -344,6 +401,7 @@ jQuery(async () => {
   document.getElementById('cd-close-btn').addEventListener('click', () => panel.classList.add('cd-hidden'));
   document.getElementById('cd-run-btn').addEventListener('click', runAudit);
   document.getElementById('cd-clear-btn').addEventListener('click', clearAllDiffs);
+  document.getElementById('cd-tracker-findings')?.classList.add('cd-hidden');
 
   makeDraggable(panel, document.getElementById('cd-header'));
   eventSource.on(event_types.CHAT_CHANGED, clearAllDiffs);
