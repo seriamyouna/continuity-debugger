@@ -1,4 +1,4 @@
-import { saveChat, eventSource, event_types } from '../../../../script.js';
+import { saveChatConditional, eventSource, event_types } from '../../../../script.js';
 import { getContext, renderExtensionTemplateAsync } from '../../../extensions.js';
 
 const EXT_NAME = 'continuity-debugger';
@@ -236,7 +236,7 @@ async function commitEdit(diffId, newText) {
   const range = findFuzzyRange(msg.mes, info.originalSnippet);
   if (range) {
     msg.mes = msg.mes.slice(0, range.start) + newText + msg.mes.slice(range.end);
-    await saveChat();
+    await saveChatConditional();
   }
 
   const wrapper = document.getElementById(diffId);
