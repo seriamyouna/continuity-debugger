@@ -109,10 +109,20 @@ async function callAuditLLM(promptText, useAlt, altCfg, bypassPrompt) {
   }
 
   const ctx = getContext();
+  const sysPrompt = 'You are an objective roleplay continuity editor. Respond ONLY with valid JSON.';
+
   if (bypassPrompt && typeof ctx.generateRaw === 'function') {
-    return await ctx.generateRaw(promptText, '', false, false, 'You are an objective roleplay continuity editor. Respond ONLY with valid JSON.');
+    return await ctx.generateRaw({
+      prompt: promptText,
+      systemPrompt: sysPrompt,
+    });
   }
-  return await ctx.generateQuietPrompt(promptText, false, false);
+
+  return await ctx.generateQuietPrompt({
+    quietPrompt: promptText,
+    skipWIAN: true,
+    quietToLoud: false,
+  });
 }
 
 function buildAuditPrompt(question, messages, startIdx, cardsText, includeCards, highlightOnly) {

@@ -1,4 +1,8 @@
 /* Drawer Container */
+.cd-hidden {
+  display: none !important;
+}
+
 #cd-panel {
   position: fixed;
   top: 80px;
