@@ -36,7 +36,7 @@ Then reload SillyTavern.
 ## Usage
 
 1. Open the **wand menu** (`#extensionsMenu`) inside any chat and click **Continuity Debugger**.
-2. Enter your continuity question (e.g., *"Why does she say 'Arvissen' here? The name is Avliss."*).
+2. Enter your continuity question (e.g., *"Why does he say that they arrived at the cave. It's still a three day journey."*).
 3. Adjust options as needed:
    - **Scan last N messages:** Limits how far back the extension inspects.
    - **Audit character card(s) for conflicts:** Includes active card fields in the analysis.
