@@ -331,15 +331,25 @@ async function runAudit() {
         `;
     
         row.querySelector('.accept').addEventListener('click', async () => {
-          if (tc.action === 'remove') {
-            await window.outfitTrackerAPI.removeItem(tc.character, tc.item);
-          } else {
-            await window.outfitTrackerAPI.updateItem(tc.character, tc.item, {
-              description: tc.new_description,
-            });
+          try {
+            const ok = tc.action === 'remove'
+              ? await window.outfitTrackerAPI.removeItem(tc.character, tc.item)
+              : await window.outfitTrackerAPI.updateItem(tc.character, tc.item, {
+                  description: tc.new_description,
+                });
+        
+            if (ok) {
+              row.remove();
+              if (!trackerEl.querySelector('.cd-diff-controls')) trackerEl.classList.add('cd-hidden');
+              setStatus(`Updated tracker for ${tc.character}: ${tc.item}`);
+            } else {
+              console.warn('[continuity-debugger] Tracker update returned false:', tc);
+              setStatus(`Could not find "${tc.item}" under "${tc.character}" in tracker.`);
+            }
+          } catch (err) {
+            console.error('[continuity-debugger] Tracker update failed:', err);
+            setStatus(`Tracker error: ${err.message}`);
           }
-          row.remove();
-          if (!trackerEl.querySelector('.cd-diff-controls')) trackerEl.classList.add('cd-hidden');
         });
     
         row.querySelector('.ignore').addEventListener('click', () => {
