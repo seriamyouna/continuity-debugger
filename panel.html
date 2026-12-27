@@ -1,0 +1,48 @@
+<div id="cd-panel" class="cd-hidden">
+  <div id="cd-header">
+    <span>Continuity Debugger</span>
+    <button id="cd-close-btn" class="menu_button" title="Close">✕</button>
+  </div>
+  <div id="cd-body">
+    <label for="cd-question"><strong>Continuity Question / Issue</strong></label>
+    <textarea id="cd-question" placeholder="e.g., Why does the character think we're at the cave already? It's a 3-day journey."></textarea>
+
+    <div class="cd-row">
+      <label for="cd-scope">Scan last N messages:</label>
+      <input id="cd-scope" type="number" min="2" max="100" value="20" class="text_pole" style="width: 70px;" />
+    </div>
+
+    <div class="cd-checkbox-row">
+      <input id="cd-include-cards" type="checkbox" checked />
+      <label for="cd-include-cards">Audit character card(s) for conflicts</label>
+    </div>
+
+    <div class="cd-checkbox-row">
+      <input id="cd-highlight-only" type="checkbox" />
+      <label for="cd-highlight-only">Dry-run / Highlight only (no rewrites)</label>
+    </div>
+
+    <div class="cd-checkbox-row">
+      <input id="cd-bypass-prompt" type="checkbox" checked />
+      <label for="cd-bypass-prompt">Use clean Editor prompt (bypass RP bias)</label>
+    </div>
+
+    <details>
+      <summary style="cursor:pointer; font-size:0.85rem;">Optional: Alternate API Endpoint</summary>
+      <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+        <input id="cd-alt-url" type="text" class="text_pole" placeholder="http://127.0.0.1:5000/v1/chat/completions" />
+        <input id="cd-alt-key" type="password" class="text_pole" placeholder="API Key (optional)" />
+        <input id="cd-alt-model" type="text" class="text_pole" placeholder="Model name (optional)" />
+      </div>
+    </details>
+
+    <div class="cd-row">
+      <button id="cd-run-btn" class="menu_button" style="flex:1;">Run Audit</button>
+      <button id="cd-clear-btn" class="menu_button">Clear Diffs</button>
+    </div>
+
+    <div id="cd-status" style="font-size:0.82rem; opacity:0.8;"></div>
+    <div id="cd-summary" class="cd-summary-box cd-hidden"></div>
+    <div id="cd-card-findings" class="cd-summary-box cd-hidden" style="border-left-color:#f59e0b;"></div>
+  </div>
+</div>

@@ -1,0 +1,126 @@
+/* Drawer Container */
+#cd-panel {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  width: 380px;
+  max-height: 80vh;
+  background: var(--SmartThemeBlurTintColor, rgba(25, 25, 30, 0.96));
+  border: 1px solid var(--SmartThemeBorderColor, #444);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+
+#cd-panel.cd-hidden {
+  display: none !important;
+}
+
+#cd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.25);
+  cursor: grab;
+  border-bottom: 1px solid var(--SmartThemeBorderColor, #444);
+  font-weight: 600;
+}
+
+#cd-body {
+  padding: 12px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#cd-body textarea {
+  width: 100%;
+  min-height: 64px;
+  resize: vertical;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--SmartThemeBorderColor, #555);
+  color: inherit;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.cd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cd-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.cd-summary-box {
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid #60a5fa;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}
+
+/* Inline Chat Diffs */
+del.cd-diff-old {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+  text-decoration: line-through;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+ins.cd-diff-new {
+  background: rgba(34, 197, 94, 0.22);
+  color: #86efac;
+  text-decoration: none;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.cd-diff-controls {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.cd-diff-btn {
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  cursor: pointer;
+}
+
+.cd-diff-btn.accept:hover { background: #16a34a; }
+.cd-diff-btn.edit:hover   { background: #2563eb; }
+.cd-diff-btn.ignore:hover { background: #dc2626; }
+
+/* Dry-run / Highlight Only */
+mark.cd-highlight-pulse {
+  background: rgba(250, 204, 21, 0.35);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+  animation: cd-pulse 1.6s ease-in-out 2;
+}
+
+@keyframes cd-pulse {
+  0%, 100% { background: rgba(250, 204, 21, 0.25); }
+  50% { background: rgba(250, 204, 21, 0.65); }
+}
